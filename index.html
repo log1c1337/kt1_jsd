@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Задания 1 и 2</title>
+  <style>
+    table, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 5px;
+      text-align: center;
+    }
+    .orange {
+      background-color: orange;
+    }
+  </style>
+</head>
+<body>
+
+<h3>Задание 1</h3>
+<div id="table"></div>
+
+<h3>Задание 2</h3>
+<button onclick="addNumber()">Добавить число</button>
+
+<script>
+  // Задание1
+  let numbers = [];
+  for (let i = 0; i < 30; i++) {
+    numbers.push(Math.floor(Math.random() * 100));
+  }
+
+  let tableDiv = document.getElementById("table");
+  let table = document.createElement("table");
+
+  for (let i = 0; i < 5; i++) {
+    let row = document.createElement("tr");
+    for (let j = 0; j < 6; j++) {
+      let index = i * 6 + j;
+      let cell = document.createElement("td");
+      cell.textContent = numbers[index];
+      if (numbers[index] >= 50) {
+        cell.classList.add("orange");
+      }
+      row.appendChild(cell);
+    }
+    table.appendChild(row);
+  }
+  tableDiv.appendChild(table);
+
+  // Задание2
+  function addNumber() {
+    let newNum = Math.floor(Math.random() * 100);
+    numbers.push(newNum);
+
+    let rowCount = table.rows.length;
+    let lastRow = table.rows[rowCount - 1];
+
+    if (numbers.length % 6 === 1) {
+      lastRow = document.createElement("tr");
+      table.appendChild(lastRow);
+    }
+
+    let cell = document.createElement("td");
+    cell.textContent = newNum;
+    if (newNum >= 50) {
+      cell.classList.add("orange");
+    }
+    lastRow.appendChild(cell);
+  }
+</script>
+
+</body>
+</html>
